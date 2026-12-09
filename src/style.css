@@ -218,7 +218,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 
 
 .casino-section { overflow: hidden; }
-.casino-rows { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.casino-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1.5rem; }
 .casino-reel {
   position: relative;
   display: flex;
@@ -229,17 +229,18 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 .casino-rows:focus-visible { outline-offset: -2px; }
 .casino-reel li {
-  flex: 0 0 max(11vw, clamp(10rem, 20vw, 18rem));
+  flex: none;
+  inline-size: max(11vw, clamp(10rem, 20vw, 18rem));
   overflow: hidden;
   border-radius: .45rem;
   background: #20161a;
 }
-.casino-reel:nth-child(2) li { flex-basis: max(11vw, clamp(9.25rem, 18vw, 16.5rem)); }
+.casino-reel:nth-child(2) li { inline-size: max(11vw, clamp(9.25rem, 18vw, 16.5rem)); }
 .casino-reel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 @media (prefers-reduced-motion: reduce) {
   .casino-reel { scrollbar-width: thin; }
-  .casino-reel li[aria-hidden] { display: none; }
+  .casino-strip[aria-hidden] { display: none; }
 }
 
 
@@ -492,7 +493,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   .about { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
 }
 @media (max-width: 47.99rem) {
-  .hero-photo { object-position: 72% center; }
+  .hero-photo { object-position: 78% center; }
   .hero::after { background: linear-gradient(0deg, #090909f2 0%, #090909b0 50%, #09090915 100%); }
   .hero { align-items: end; }
   .app-banner { grid-template-columns: 1fr; }
@@ -535,15 +536,15 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   .mobile-section-nav a:focus-visible { outline-offset: -3px; }
   .skip-link { z-index: 6; }
   .hero {
-    min-height: clamp(24rem, calc(87svh - var(--header-height) - var(--mobile-nav-height)), 37rem);
+    min-height: clamp(22rem, calc(78svh - var(--header-height) - var(--mobile-nav-height)), 34rem);
     padding-block: 2rem;
   }
   .section { padding-block: clamp(2.5rem, 8vw, 3.75rem); }
-  .casino-reel li { flex-basis: 44vw; }
-  .casino-reel:nth-child(2) li { flex-basis: 40vw; }
+  .casino-reel li { inline-size: 44vw; }
+  .casino-reel:nth-child(2) li { inline-size: 40vw; }
 }
 
-.casino-reel { touch-action: pan-x pan-y pinch-zoom; }
+
 
 .back-to-top {
   position: fixed;
@@ -569,4 +570,77 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 @media (max-width: 51.99rem) {
   .back-to-top { padding-inline: .7rem; }
   .back-to-top span { display: none; }
+}
+
+.sports-destination { margin-top: .8rem; color: #e1d7d9; font-size: .875rem; }
+.mobile-section-nav a { border-bottom: 2px solid transparent; }
+.mobile-section-nav a[aria-current="location"] { color: white; border-bottom-color: var(--readable-red); }
+
+.casino-reel {
+  display: block;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.casino-belt, .casino-strip {
+  display: flex;
+  width: max-content;
+}
+.casino-strip {
+  gap: .75rem;
+  padding-inline-end: .75rem;
+}
+.casino-strip { flex: none; }
+
+@keyframes casino-marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .casino-belt {
+    animation: casino-marquee 90s linear infinite paused;
+  }
+  .casino-reel:nth-child(2) .casino-belt {
+    animation-duration: 84s;
+    animation-direction: reverse;
+  }
+  .casino-rows[data-moving="true"]:not(:focus-visible) .casino-belt {
+    animation-play-state: running;
+  }
+}
+@media (max-width: 51.99rem) and (prefers-reduced-motion: no-preference) {
+  .casino-belt { animation-duration: 58s; }
+  .casino-reel:nth-child(2) .casino-belt { animation-duration: 53s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casino-reel { overflow-x: auto; touch-action: auto; }
+}
+
+/* Immediate tap feedback while external navigation stays native. */
+@media (pointer: coarse) {
+  .register-link:active, .action:active, .login-button:active {
+    border-color: var(--readable-red);
+  }
+  .jurisdiction-link:active .jurisdiction-arrow {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--black);
+  }
+  .casino-rows:active, .sport-link:active, .footer-mark:active {
+    outline: 2px solid var(--readable-red);
+    outline-offset: -2px;
+  }
+  .text-link[target="_blank"]:active { color: var(--readable-red); }
+}
+
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .register-link, .action, .login-button, .footer-mark, .jurisdiction-arrow {
+    transition-duration: .12s;
+    transition-property: transform, background-color, border-color;
+  }
+  .footer-mark:active { transform: scale(.97); }
+  .jurisdiction-link:active .jurisdiction-arrow { transform: translate(2px, -2px); }
+  .sport-link:active img { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action:active, .login-button:active, .register-link:active { transform: none; }
 }

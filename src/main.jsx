@@ -30,6 +30,38 @@ const sports = [
   ['Vóley', '10-voley.webp'],
 ]
 
+const mobileSections = [
+  ['casino', 'Casino'],
+  ['deportes', 'Deportes'],
+  ['app', 'App'],
+  ['nosotros', 'Betponcho'],
+]
+
+function MobileSectionNav() {
+  const [active, setActive] = useState(null)
+
+  useEffect(() => {
+    const sections = mobileSections.map(([id]) => document.getElementById(id))
+    const visible = new Set()
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visible.add(target)
+        else visible.delete(target)
+      })
+      setActive(sections.find((section) => visible.has(section))?.id ?? null)
+    }, { rootMargin: '-10% 0px -75% 0px' })
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <nav className="mobile-section-nav" aria-label="Secciones de Betponcho">
+      {mobileSections.map(([id, label]) => (
+        <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>
+      ))}
+    </nav>
+  )
+}
 function ExternalLink({ href, children, className = '' }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={18} aria-hidden="true" /></a>
 }
@@ -69,19 +101,13 @@ function App() {
         </nav>
         <button type="button" className="login-button" aria-haspopup="dialog" onClick={(event) => chooseJurisdiction(event, 'login')}><LogIn size={17} aria-hidden="true" /> Iniciar sesión</button>
       </header>
-      <nav className="mobile-section-nav" aria-label="Secciones de Betponcho">
-        <a href="#casino">Casino</a>
-        <a href="#deportes">Deportes</a>
-        <a href="#app">App</a>
-        <a href="#nosotros">Betponcho</a>
-      </nav>
+      <MobileSectionNav />
       <JurisdictionDialog dialogRef={selector} intent={intent} onClose={() => trigger.current?.focus()} />
       <main id="contenido">
         <section ref={hero} className="hero" aria-labelledby="hero-title" data-enter>
           <img className="hero-photo" src={stadium} alt="" fetchPriority="high" />
           <div className="wrap hero-content">
             <h1 id="hero-title"><span>Jugá</span>{' '}<em>de local</em></h1>
-            <p className="mt-4 max-w-md text-lg text-neutral-200">Apuestas deportivas y casino online</p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <button type="button" className="action" aria-haspopup="dialog" onClick={chooseJurisdiction}>Empezá a jugar <ArrowUpRight size={18} aria-hidden="true" /></button>
               <ExternalLink className="register-link" href={registration}>Registrate</ExternalLink>
@@ -95,7 +121,7 @@ function App() {
           <ul className="sports-grid">
             {sports.map(([sport, image]) => (
               <li className="sport-tile" key={sport}>
-                <a className="sport-link" href={registration} target="_blank" rel="noopener noreferrer">
+                <a className="sport-link" href={registration} target="_blank" rel="noopener noreferrer" aria-label={sport + ": abrir registro de Betponcho en una pestaña nueva"}>
                   <img
                     src={import.meta.env.BASE_URL + 'miniaturas-deportes/' + image}
                     alt=""

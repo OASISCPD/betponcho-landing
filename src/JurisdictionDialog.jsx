@@ -22,12 +22,11 @@ export function JurisdictionDialog({ dialogRef, intent, onClose }) {
             </button>
           </form>
           <h2 id="jurisdiction-title">Elegí tu provincia</h2>
-          <p id="jurisdiction-help">{isLogin ? 'Seleccioná dónde querés iniciar sesión.' : 'Seleccioná dónde querés empezar a apostar.'}</p>
         </header>
         <ul className="jurisdiction-options">
           {jurisdictions.map(({ name, platform, login }) => (
             <li key={name}>
-              <a className="jurisdiction-link" href={isLogin ? login : platform} target="_blank" rel="noopener noreferrer">
+              <a className="jurisdiction-link" href={isLogin ? login : platform} target="_blank" rel="noopener noreferrer" onClick={() => dialogRef.current.close()}>
                 <span>{name}</span>
                 <span className="jurisdiction-arrow" aria-hidden="true"><ArrowUpRight size={22} /></span>
               </a>
