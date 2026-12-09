@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @font-face {
+  font-family: "GT Proelium";
+  src: url("./GTProeliumItalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
   font-family: Roboto;
   src: url("./roboto-latin.woff2") format("woff2");
   font-style: normal;
@@ -162,6 +170,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .jurisdiction-header h2,
 .jurisdiction-link {
   font-family: var(--display);
+  font-style: italic;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -308,7 +317,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 
 :root {
-  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --display: "GT Proelium", "Barlow Condensed", "Arial Narrow", sans-serif;
   --black: #0b0b0b;
   --panel: #161616;
   --paper: #f2eee7;
@@ -329,7 +338,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   min-height: calc(100svh - var(--header-height));
   border: 0;
   border-radius: 0;
-  padding: clamp(3rem, 8vh, 6rem) 0;
+  padding: clamp(2.25rem, 5vh, 4rem) 0;
   background: #160e10;
 }
 .hero-photo {
@@ -337,9 +346,9 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   inset: 0;
   z-index: -2;
   width: 100%;
-  height: 100%;
+  height: 150%;
   object-fit: cover;
-  object-position: 64% center;
+  object-position: 68% top;
   filter: saturate(.76);
 }
 .hero::after {
@@ -348,17 +357,17 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 .hero h1, .section > h2, .casino-section h2, .app-banner h2 {
   font-family: var(--display);
+  font-style: italic;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -.015em;
 }
 .hero h1 {
-  font-style: normal;
-  line-height: .84;
-  font-size: clamp(4.2rem, 13vw, 12rem);
+  line-height: .98;
+  font-size: clamp(3.9rem, 11vw, 10rem);
 }
 .hero h1 > * { display: block; }
-.hero h1 em { font-style: normal; color: #ff0000; }
+.hero h1 em { color: #ff0000; }
 .hero-content > p { margin-top: 1.7rem; color: #fff4ef; }
 .section > h2, .casino-section h2, .app-banner h2 {
   font-size: clamp(2.85rem, 6vw, 5.8rem);
@@ -423,13 +432,14 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   padding: clamp(.45rem, 1.5vw, 1.2rem);
   color: white;
   font-family: var(--display);
+  font-style: italic;
   font-weight: 800;
-  font-size: clamp(1.15rem, 2.3vw, 2.45rem);
+  font-size: clamp(1rem, 2vw, 1.9rem);
   line-height: 1;
   text-transform: uppercase;
 }
 .sport-label svg { width: clamp(1rem, 2vw, 1.8rem); height: auto; flex: none; }
-.sport-tile:nth-child(-n+2) .sport-label { font-size: clamp(1.8rem, 4vw, 4.5rem); }
+.sport-tile:nth-child(-n+2) .sport-label { font-size: clamp(1.6rem, 3vw, 3.4rem); }
 
 .app-banner {
   position: relative;
@@ -668,18 +678,21 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 51.99rem) {
-  .hero { display: grid; min-height: 0; padding: 0; background: var(--black); }
-  .hero::after { display: none; }
-  .hero-content { grid-row: 1; padding-block: clamp(1.75rem, 6vw, 3rem); }
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    min-height: clamp(22rem, 53svh, 28rem);
+    padding: clamp(2rem, 6svh, 3.25rem) 0 1.5rem;
+  }
+  .hero-content { padding-block: 0; }
   .hero-photo {
-    grid-row: 2;
-    position: static;
-    z-index: auto;
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1672 / 941;
-    object-fit: cover;
+    height: 132%;
+    object-position: 86% top;
+    filter: brightness(0.75) saturate(.88);
     animation: none;
+  }
+  .hero::after {
+    background: linear-gradient(105deg, #090909bb 0%, #09090946 46%, transparent 75%),
+                linear-gradient(180deg, #09090952 0%, transparent 65%);
   }
 }
