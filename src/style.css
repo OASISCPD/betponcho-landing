@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Roboto;
+  src: url("./roboto-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 :root {
   --red: #ff0000;
   --readable-red: #ff4747;
@@ -7,7 +15,7 @@
   --black: #090909;
   color: white;
   background: var(--black);
-  font-family: system-ui, sans-serif;
+  font-family: Roboto, sans-serif;
   scroll-padding-top: 1rem;
 }
 
@@ -643,4 +651,35 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .action:active, .login-button:active, .register-link:active { transform: none; }
+}
+
+.jurisdiction-register {
+  margin: 0;
+  padding: .9rem clamp(1.15rem, 5vw, 2rem) 1.2rem;
+  border-top: 1px solid var(--line);
+  color: #f2e4e4;
+  font-size: .9rem;
+}
+.jurisdiction-register a {
+  color: var(--readable-red);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 51.99rem) {
+  .hero { display: grid; min-height: 0; padding: 0; background: var(--black); }
+  .hero::after { display: none; }
+  .hero-content { grid-row: 1; padding-block: clamp(1.75rem, 6vw, 3rem); }
+  .hero-photo {
+    grid-row: 2;
+    position: static;
+    z-index: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    object-fit: cover;
+    animation: none;
+  }
 }

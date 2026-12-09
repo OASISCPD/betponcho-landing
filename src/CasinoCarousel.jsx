@@ -37,7 +37,7 @@ export function CasinoCarousel({ registration }) {
   }
 
   return (
-    <section ref={section} id="casino" className="section casino-section" aria-labelledby="casino-title">
+    <section ref={section} id="casino" tabIndex={-1} className="section casino-section" aria-labelledby="casino-title">
       <h2 id="casino-title" className="wrap">Casino online</h2>
       <a
         className="wrap casino-rows"

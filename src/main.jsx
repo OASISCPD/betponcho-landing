@@ -37,6 +37,20 @@ const mobileSections = [
   ['nosotros', 'Betponcho'],
 ]
 
+function scrollToSection(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const { hash } = event.currentTarget
+  const section = document.getElementById(hash.slice(1))
+  if (!section) return
+
+  event.preventDefault()
+  if (location.hash !== hash) history.pushState(null, '', hash)
+  section.focus({ preventScroll: true })
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 function MobileSectionNav() {
   const [active, setActive] = useState(null)
 
@@ -57,7 +71,7 @@ function MobileSectionNav() {
   return (
     <nav className="mobile-section-nav" aria-label="Secciones de Betponcho">
       {mobileSections.map(([id, label]) => (
-        <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>
+        <a key={id} href={'#' + id} onClick={scrollToSection} aria-current={active === id ? 'location' : undefined}>{label}</a>
       ))}
     </nav>
   )
@@ -90,22 +104,22 @@ function App() {
     <>
       <a className="skip-link" href="#contenido">Ir al contenido</a>
       <header id="inicio" className="wrap site-header" tabIndex={-1}>
-        <a className="header-brand" href="#inicio" aria-label="Betponcho, inicio">
+        <a className="header-brand" href="#inicio" onClick={scrollToSection} aria-label="Betponcho, inicio">
           <img src={logo} alt="Betponcho" width="357" height="91" />
         </a>
         <nav className="header-nav" aria-label="Secciones de Betponcho">
-          <a href="#casino">Casino</a>
-          <a href="#deportes">Deportes</a>
-          <a href="#app">App</a>
-          <a href="#nosotros">Sobre Betponcho</a>
+          <a href="#casino" onClick={scrollToSection}>Casino</a>
+          <a href="#deportes" onClick={scrollToSection}>Deportes</a>
+          <a href="#app" onClick={scrollToSection}>App</a>
+          <a href="#nosotros" onClick={scrollToSection}>Sobre Betponcho</a>
         </nav>
         <button type="button" className="login-button" aria-haspopup="dialog" onClick={(event) => chooseJurisdiction(event, 'login')}><LogIn size={17} aria-hidden="true" /> Iniciar sesión</button>
       </header>
       <MobileSectionNav />
-      <JurisdictionDialog dialogRef={selector} intent={intent} onClose={() => trigger.current?.focus()} />
+      <JurisdictionDialog dialogRef={selector} intent={intent} registration={registration} onClose={() => trigger.current?.focus()} />
       <main id="contenido">
         <section ref={hero} className="hero" aria-labelledby="hero-title" data-enter>
-          <img className="hero-photo" src={stadium} alt="" fetchPriority="high" />
+          <img className="hero-photo" src={stadium} alt="" width="1672" height="941" fetchPriority="high" />
           <div className="wrap hero-content">
             <h1 id="hero-title"><span>Jugá</span>{' '}<em>de local</em></h1>
             <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -116,7 +130,7 @@ function App() {
         </section>
 
         <CasinoCarousel registration={registration} />
-        <section id="deportes" className="wrap section sports-section" aria-labelledby="sports-title">
+        <section id="deportes" tabIndex={-1} className="wrap section sports-section" aria-labelledby="sports-title">
           <h2 id="sports-title">Apuestas deportivas</h2>
           <ul className="sports-grid">
             {sports.map(([sport, image]) => (
@@ -137,7 +151,7 @@ function App() {
           </ul>
         </section>
 
-        <section id="app" className="wrap app-banner" aria-labelledby="app-title">
+        <section id="app" tabIndex={-1} className="wrap app-banner" aria-labelledby="app-title">
           <div>
             <h2 id="app-title">App de Betponcho</h2>
             <p className="mt-3 text-lg text-neutral-200">Descargá la app para Android y seguí el tutorial de instalación.</p>
@@ -159,7 +173,7 @@ function App() {
           </div>
         </section>
 
-        <section id="nosotros" className="wrap section about" aria-labelledby="about-title">
+        <section id="nosotros" tabIndex={-1} className="wrap section about" aria-labelledby="about-title">
           <h2 id="about-title">Sobre Betponcho</h2>
           <div className="mt-6 grid gap-7 md:grid-cols-2">
             <div>
@@ -167,7 +181,7 @@ function App() {
               <p>Betponcho ofrece apuestas deportivas y casino online. Consultá la disponibilidad y las condiciones en la plataforma de tu jurisdicción.</p>
               <ExternalLink className="text-link mt-4" href={regulator}>Habilitación en Salta</ExternalLink>
             </div>
-            <div id="juego-responsable">
+            <div id="juego-responsable" tabIndex={-1}>
               <h3><Gamepad2 aria-hidden="true" /> Juego responsable</h3>
               <p>Si decidís apostar, fijá límites de tiempo y dinero. Si sentís que te cuesta parar, buscá orientación.</p>
               <ExternalLink className="text-link mt-4" href={help}>Recursos de ENREJA en Salta</ExternalLink>
@@ -200,13 +214,13 @@ function App() {
             <div>
               <strong>Solo para mayores de 18 años</strong>
               <p>El juego compulsivo es perjudicial para la salud.</p>
-              <a className="text-link" href="#juego-responsable">Juego responsable</a>
+              <a className="text-link" href="#juego-responsable" onClick={scrollToSection}>Juego responsable</a>
             </div>
           </div>
         </div>
       </footer>
       {showBackToTop && (
-        <a className="back-to-top" href="#inicio" aria-label="Volver arriba">
+        <a className="back-to-top" href="#inicio" onClick={scrollToSection} aria-label="Volver arriba">
           <ArrowUp size={20} aria-hidden="true" />
           <span aria-hidden="true">Volver arriba</span>
         </a>

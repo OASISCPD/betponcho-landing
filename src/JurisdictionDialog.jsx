@@ -5,7 +5,7 @@ const jurisdictions = [
   { name: 'La Rioja', platform: 'https://www.betponcho-larioja.bet.ar/', login: 'https://www.betponcho-larioja.bet.ar/es/?profile=open' },
 ]
 
-export function JurisdictionDialog({ dialogRef, intent, onClose }) {
+export function JurisdictionDialog({ dialogRef, intent, registration, onClose }) {
   const isLogin = intent === 'login'
 
   function closeFromBackdrop(event) {
@@ -33,6 +33,10 @@ export function JurisdictionDialog({ dialogRef, intent, onClose }) {
             </li>
           ))}
         </ul>
+        <p id="jurisdiction-help" className="jurisdiction-register">
+          Si no tenés cuenta, registrate{' '}
+          <a href={registration} target="_blank" rel="noopener noreferrer" aria-label="Acá, abrir el registro en una pestaña nueva" onClick={() => dialogRef.current.close()}>ACÁ</a>.
+        </p>
       </div>
     </dialog>
   )
