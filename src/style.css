@@ -48,7 +48,6 @@ h2 { color: var(--readable-red); font-size: clamp(2rem, 4vw, 3.5rem); }
   background: linear-gradient(110deg, #1b0909, var(--dark-red));
 }
 .app-banner h2 { color: white; }
-.app-icon { flex-shrink: 0; width: clamp(2.75rem, 10vw, 7rem); height: auto; }
 .about p, .site-footer p { color: #dedede; }
 .about h3 { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; font-size: 1.2rem; font-weight: 750; }
 .age { display: grid; place-items: center; flex-shrink: 0; width: 3rem; height: 3rem; border: 2px solid var(--readable-red); border-radius: 50%; color: var(--readable-red); font-weight: 850; }
@@ -98,7 +97,7 @@ button { cursor: pointer; }
   background: linear-gradient(90deg, #0e080bf7 3%, #14090de0 37%, #3d080c40 100%), linear-gradient(0deg, #090909a0, transparent 46%);
 }
 .hero h1 { line-height: .89; letter-spacing: -.04em; }
-.hero h1 em { color: #ff4747; }
+
 .hero-content { position: relative; }
 .hero-content > p { color: #f1dde0; }
 
@@ -106,7 +105,6 @@ button { cursor: pointer; }
 
 .about > div > div { border-top: 1px solid #443238; padding-top: 1.25rem; }
 .app-banner { border: 1px solid #78363d; }
-.app-icon { color: #ff969b; }
 
 .jurisdiction-dialog {
   position: fixed;
@@ -351,7 +349,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   font-size: clamp(4.2rem, 13vw, 12rem);
 }
 .hero h1 > * { display: block; }
-.hero h1 em { font-style: normal; color: var(--readable-red); }
+.hero h1 em { font-style: normal; color: #ff0000; }
 .hero-content > p { margin-top: 1.7rem; color: #fff4ef; }
 .section > h2, .casino-section h2, .app-banner h2 {
   font-size: clamp(2.85rem, 6vw, 5.8rem);
@@ -439,19 +437,40 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 .app-banner > div:first-child { padding: clamp(1.5rem, 5vw, 4.4rem); }
 .app-banner h2, .app-banner p { color: #151311; }
+.app-store-notice {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.app-store-notice img, .apple-glyph { flex-shrink: 0; }
+.apple-glyph {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font: 400 20px/1 -apple-system, "Helvetica Neue", sans-serif;
+}
 .app-banner .register-link { border-color: #716966; }
 .app-banner .register-link:hover { background: #15131112; }
 .app-art {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: .65rem;
-  min-height: 10rem;
-  background: #c21120;
-  color: white;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(16rem, 30vw, 25rem);
+  background: #280407;
 }
-.app-art .app-icon { color: inherit; width: clamp(2.75rem, 6.5vw, 5.75rem); }
-.app-art span { font: 800 clamp(2.3rem, 5vw, 4.5rem)/1 var(--display); text-transform: uppercase; }
+.app-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 47.99rem) {
+  .app-art { min-height: 0; aspect-ratio: 4 / 3; }
+}
 
 .about { display: grid; align-items: start; gap: 1.5rem 3rem; }
 .about > div { margin-top: 0; }
@@ -487,3 +506,67 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .app-banner :focus-visible { outline-color: #8f091b; }
 .hero .register-link { border-color: #aaa09f; }
 .footer-responsible strong { color: #fff4f6; }
+
+.mobile-section-nav { display: none; }
+
+@media (max-width: 51.99rem) {
+  :root { --mobile-nav-height: 3rem; }
+  html { scroll-padding-top: calc(var(--mobile-nav-height) + .75rem); }
+  .mobile-section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: var(--mobile-nav-height);
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+    border-block: 1px solid #34302f;
+    background: var(--black);
+  }
+  .mobile-section-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    color: #e7dede;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  .mobile-section-nav a:active { color: var(--readable-red); }
+  .mobile-section-nav a:focus-visible { outline-offset: -3px; }
+  .skip-link { z-index: 6; }
+  .hero {
+    min-height: clamp(24rem, calc(87svh - var(--header-height) - var(--mobile-nav-height)), 37rem);
+    padding-block: 2rem;
+  }
+  .section { padding-block: clamp(2.5rem, 8vw, 3.75rem); }
+  .casino-reel li { flex-basis: 44vw; }
+  .casino-reel:nth-child(2) li { flex-basis: 40vw; }
+}
+
+.casino-reel { touch-action: pan-x pan-y pinch-zoom; }
+
+.back-to-top {
+  position: fixed;
+  z-index: 6;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding-inline: .85rem;
+  border: 1px solid var(--readable-red);
+  border-radius: .2rem;
+  background: var(--panel);
+  color: white;
+  font-size: .85rem;
+  font-weight: 750;
+  box-shadow: 0 5px 18px #0008;
+}
+.back-to-top:hover { background: var(--dark-red); }
+@media (max-width: 51.99rem) {
+  .back-to-top { padding-inline: .7rem; }
+  .back-to-top span { display: none; }
+}

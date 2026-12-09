@@ -1,16 +1,20 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, Gamepad2, Goal, Smartphone, LogIn } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Gamepad2, Goal, LogIn } from 'lucide-react'
 import { SportIcon } from './SportIcon'
 import { CasinoCarousel } from './CasinoCarousel'
 import { JurisdictionDialog } from './JurisdictionDialog'
 import logo from './betponcho.png'
 import stadium from './estadio.jpg'
+import appleLogo from './apple.svg'
+import appArtwork from './app-betponcho.jpg'
 import './style.css'
 
 const registration = 'https://registro.betponcho.bet.ar/'
 const regulator = 'https://www.enrejasalta.com.ar/aplicacion/vista/noticiagrande.php?ID=111'
 const help = 'https://www.enrejasalta.com.ar/'
+const ajalar = 'https://ajalar.com.ar/sitio/'
+const hasAppleGlyph = /^(Mac|iPhone|iPad|iPod)/.test(navigator.platform)
 const androidApp = 'https://android.codeideally.com/v2/mp/prod/18772180/app.apk'
 const appTutorial = 'https://www.youtube.com/watch?v=pDkBnViqi1E'
 const sports = [
@@ -34,6 +38,16 @@ function App() {
   const selector = useRef(null)
   const trigger = useRef(null)
   const [intent, setIntent] = useState('platform')
+  const hero = useRef(null)
+  const [showBackToTop, setShowBackToTop] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowBackToTop(entry.boundingClientRect.bottom <= 0)
+    })
+    observer.observe(hero.current)
+    return () => observer.disconnect()
+  }, [])
 
   function chooseJurisdiction(event, nextIntent = 'platform') {
     trigger.current = event.currentTarget
@@ -43,7 +57,7 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#contenido">Ir al contenido</a>
-      <header id="inicio" className="wrap site-header">
+      <header id="inicio" className="wrap site-header" tabIndex={-1}>
         <a className="header-brand" href="#inicio" aria-label="Betponcho, inicio">
           <img src={logo} alt="Betponcho" width="357" height="91" />
         </a>
@@ -55,15 +69,21 @@ function App() {
         </nav>
         <button type="button" className="login-button" aria-haspopup="dialog" onClick={(event) => chooseJurisdiction(event, 'login')}><LogIn size={17} aria-hidden="true" /> Iniciar sesión</button>
       </header>
+      <nav className="mobile-section-nav" aria-label="Secciones de Betponcho">
+        <a href="#casino">Casino</a>
+        <a href="#deportes">Deportes</a>
+        <a href="#app">App</a>
+        <a href="#nosotros">Betponcho</a>
+      </nav>
       <JurisdictionDialog dialogRef={selector} intent={intent} onClose={() => trigger.current?.focus()} />
       <main id="contenido">
-        <section className="hero" aria-labelledby="hero-title" data-enter>
+        <section ref={hero} className="hero" aria-labelledby="hero-title" data-enter>
           <img className="hero-photo" src={stadium} alt="" fetchPriority="high" />
           <div className="wrap hero-content">
-            <h1 id="hero-title"><span>Jugá</span>{' '}<em>de local.</em></h1>
-            <p className="mt-4 max-w-md text-lg text-neutral-200">Apuestas deportivas y casino online.</p>
+            <h1 id="hero-title"><span>Jugá</span>{' '}<em>de local</em></h1>
+            <p className="mt-4 max-w-md text-lg text-neutral-200">Apuestas deportivas y casino online</p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <button type="button" className="action" aria-haspopup="dialog" onClick={chooseJurisdiction}>Empezá a apostar <ArrowUpRight size={18} aria-hidden="true" /></button>
+              <button type="button" className="action" aria-haspopup="dialog" onClick={chooseJurisdiction}>Empezá a jugar <ArrowUpRight size={18} aria-hidden="true" /></button>
               <ExternalLink className="register-link" href={registration}>Registrate</ExternalLink>
             </div>
           </div>
@@ -99,10 +119,17 @@ function App() {
               <ExternalLink className="action" href={androidApp}>Descargar APK para Android</ExternalLink>
               <ExternalLink className="register-link" href={appTutorial}>Ver tutorial en YouTube</ExternalLink>
             </div>
+            <p className="app-store-notice">
+              {hasAppleGlyph ? (
+                <span className="apple-glyph" aria-hidden="true">{'\uF8FF'}</span>
+              ) : (
+                <img src={appleLogo} alt="" width="20" height="20" />
+              )}
+              Próximamente en App Store
+            </p>
           </div>
-          <div className="app-art" aria-hidden="true">
-            <Smartphone className="app-icon" size={112} strokeWidth={1.15} />
-            <span>Android</span>
+          <div className="app-art">
+            <img src={appArtwork} alt="" width="960" height="720" loading="lazy" decoding="async" />
           </div>
         </section>
 
@@ -135,9 +162,9 @@ function App() {
                 <span>Salta</span>
               </li>
               <li>
-                <div className="footer-mark footer-mark-dark">
+                <a className="footer-mark footer-mark-dark" href={ajalar} target="_blank" rel="noopener noreferrer" aria-label="AJALAR, La Rioja">
                   <img src={import.meta.env.BASE_URL + 'AJALAR.webp'} alt="AJALAR" width="515" height="160" loading="lazy" />
-                </div>
+                </a>
                 <span>La Rioja</span>
               </li>
             </ul>
@@ -152,6 +179,12 @@ function App() {
           </div>
         </div>
       </footer>
+      {showBackToTop && (
+        <a className="back-to-top" href="#inicio" aria-label="Volver arriba">
+          <ArrowUp size={20} aria-hidden="true" />
+          <span aria-hidden="true">Volver arriba</span>
+        </a>
+      )}
     </>
   )
 }
