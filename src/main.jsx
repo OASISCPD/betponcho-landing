@@ -32,11 +32,13 @@ const sports = [
   ['Vóley', '10-voley.webp'],
 ]
 
-const mobileSections = [
+const navigationSections = [
   ['casino', 'Casino'],
   ['deportes', 'Deportes'],
   ['app', 'App'],
-  ['nosotros', 'Betponcho'],
+  ['nosotros', 'Nosotros'],
+  ['metodos-de-pago', 'Medios de pago'],
+  ['preguntas', 'Preguntas frecuentes'],
 ]
 
 function scrollToSection(event) {
@@ -57,14 +59,14 @@ function MobileSectionNav() {
   const [active, setActive] = useState(null)
 
   useEffect(() => {
-    const sections = mobileSections.map(([id]) => document.getElementById(id))
+    const sections = navigationSections.map(([id]) => document.getElementById(id))
     const visible = new Set()
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target)
         else visible.delete(target)
       })
-      setActive(sections.find((section) => visible.has(section))?.id ?? null)
+      setActive(sections.findLast((section) => visible.has(section))?.id ?? null)
     }, { rootMargin: '-10% 0px -75% 0px' })
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
@@ -72,7 +74,7 @@ function MobileSectionNav() {
 
   return (
     <nav className="mobile-section-nav" aria-label="Secciones de Betponcho">
-      {mobileSections.map(([id, label]) => (
+      {navigationSections.map(([id, label]) => (
         <a key={id} href={'#' + id} onClick={scrollToSection} aria-current={active === id ? 'location' : undefined}>{label}</a>
       ))}
     </nav>
@@ -82,10 +84,15 @@ function ExternalLink({ href, children, className = '', ref }) {
   return <a ref={ref} className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={18} aria-hidden="true" /></a>
 }
 
-function FaqSection() {
+function FaqSection({ onRegister }) {
   const questions = [
-    ['¿Cómo creo mi cuenta?', <>Usá el <ExternalLink className="text-link" href={registration}>registro único de Betponcho</ExternalLink> para crear tu cuenta.</>],
-    ['¿Por qué tengo que elegir una provincia?', <>El acceso a Betponcho depende de tu jurisdicción. Al elegir <strong>Empezá a jugar</strong> o <strong>Iniciar sesión</strong>, seleccioná Salta o La Rioja para ir a la plataforma correspondiente.</>],
+    ['¿Por qué necesito estar registrado?', 'Betponcho es una plataforma de juego online que cumple con las normas y regulaciones de las loterías provinciales. Registrar tu cuenta en el sitio es un requerimiento formal de dichas entidades y es además una certificación de seguridad de que tu perfil corresponde a una persona mayor de edad y está respaldado por las normativas vigentes de tu jurisdicción.'],
+    ['¿Cómo puedo registrarme en su sitio web?', <>Para registrarte en nuestro sitio web, haz clic en el botón <button type="button" className="text-link" aria-haspopup="dialog" onClick={onRegister}>Creá tu cuenta</button>, seleccioná tu provincia y completa el formulario de registro. Por favor, sé cuidadoso al completar los datos y ten en cuenta los requisitos de registro propuestos para evitar futuros problemas. Te recomendamos que te familiarices con nuestras reglas de forma anticipada.</>],
+    ['¿Por qué debo especificar mis datos personales al registrarme?', 'La exactitud de tus datos es una condición indispensable para utilizar nuestros productos. La gestión de tu dinero en la cuenta de "Betponcho" se implementa de forma similar a una cuenta bancaria. Necesitamos conocer tu nombre y apellidos, así como tu dirección de residencia actual. Al introducir tu fecha de nacimiento, confirmas que tienes la edad legal para utilizar los servicios de la "Empresa". Es importante para nosotros contar con tu dirección de correo electrónico para que, en caso de que olvides tu contraseña o quieras recibir notificaciones, podamos ponernos en contacto contigo por este medio.'],
+    ['¿Por qué es necesario rellenar los datos de documento de identidad?', 'Esto se hace por motivos de seguridad. En caso de obtener ganancias, solo podrás recibirlas si presentas tu documento de identificación.'],
+    ['¿Asumo alguna obligación al registrarme en el sitio web de "Betponcho"?', 'No. Tu registro no te compromete de ninguna manera y no estás obligado a hacer depósitos regulares ni a realizar un número determinado de apuestas. Sin embargo, al registrarte aceptas nuestros Términos y Condiciones Generales (TCG).'],
+    ['¿Puedo cambiar mis datos personales después del registro?', 'Ten en cuenta que ya no podrás modificar tus datos básicos, tales como tu nombre y apellidos, fecha de nacimiento, la moneda de tu cuenta en "Betponcho" o la configuración de país. La seriedad y la confiabilidad son las máximas prioridades para la "Empresa". Sin embargo, podrás cambiar otros datos incluso después del registro. En casos especiales (por ejemplo, si los datos personales se completaron incorrectamente, etc.), "Betponcho" verificará y aceptará los cambios en tus datos básicos si envías el documento de confirmación correspondiente.'],
+    ['¿Por qué tengo que elegir una provincia?', <>Tu provincia determina dónde podés jugar. Elegí Salta o La Rioja para continuar al registro o a la plataforma correspondiente.</>],
     ['¿Cómo instalo la app en Android?', <>Descargá el APK desde la <a className="text-link" href="#app" onClick={scrollToSection}>sección App</a> y seguí los pasos del tutorial de instalación.</>],
     ['¿Dónde encuentro información sobre juego responsable?', <>Consultá los <a className="text-link" href="#juego-responsable" onClick={scrollToSection}>recursos de juego responsable</a> de la landing o visitá <ExternalLink className="text-link" href={responsibleGaming}>Juego Responsable</ExternalLink>.</>],
   ]
@@ -96,7 +103,7 @@ function FaqSection() {
       <div className="faq-list">
         {questions.map(([question, answer]) => (
           <details key={question}>
-            <summary>{question}<Plus size={22} aria-hidden="true" /></summary>
+              <summary><span>{question}</span><Plus size={22} aria-hidden="true" /></summary>
             <p>{answer}</p>
           </details>
         ))}
@@ -151,6 +158,10 @@ function App() {
     setIntent(nextIntent)
     selector.current.showModal()
   }
+
+  function openRegistration(event) {
+    chooseJurisdiction(event, 'register')
+  }
   return (
     <>
       <a className="skip-link" href="#contenido">Ir al contenido</a>
@@ -161,16 +172,18 @@ function App() {
             <img src={logo} alt="Betponcho" width="357" height="91" />
           </a>
           <nav className="header-nav" aria-label="Secciones de Betponcho">
-            <a href="#casino" onClick={scrollToSection}>Casino</a>
-            <a href="#deportes" onClick={scrollToSection}>Deportes</a>
-            <a href="#app" onClick={scrollToSection}>App</a>
-            <a href="#nosotros" onClick={scrollToSection}>Sobre Betponcho</a>
+            {navigationSections.map(([id, label]) => (
+              <a key={id} href={'#' + id} onClick={scrollToSection}>{label}</a>
+            ))}
           </nav>
-          <button type="button" className="login-button" aria-haspopup="dialog" onClick={(event) => chooseJurisdiction(event, 'login')}><LogIn size={17} aria-hidden="true" /> Iniciar sesión</button>
+          <div className="header-actions">
+            <button type="button" className="login-button" aria-haspopup="dialog" onClick={(event) => chooseJurisdiction(event, 'login')}><LogIn size={17} aria-hidden="true" /> Iniciar sesión</button>
+            <button type="button" className="action header-registration" aria-haspopup="dialog" onClick={openRegistration}>Creá tu cuenta</button>
+          </div>
         </header>
         <MobileSectionNav />
       </div>
-      <JurisdictionDialog dialogRef={selector} intent={intent} registration={registration} onClose={() => trigger.current?.focus()} />
+      <JurisdictionDialog dialogRef={selector} intent={intent} registration={registration} onRegister={() => setIntent('register')} onClose={() => trigger.current?.focus()} />
       <main id="contenido">
         <section ref={hero} className="hero" aria-labelledby="hero-title" data-enter>
           <img className="hero-photo" src={stadium} alt="" width="1672" height="941" fetchPriority="high" />
@@ -178,18 +191,18 @@ function App() {
             <h1 id="hero-title"><span>Jugá</span>{' '}<em>de local</em></h1>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <button type="button" className="action" aria-haspopup="dialog" onClick={chooseJurisdiction}>Empezá a jugar <ArrowUpRight size={18} aria-hidden="true" /></button>
-              <ExternalLink ref={heroRegistration} className="register-link" href={registration}>Creá tu cuenta</ExternalLink>
+              <button ref={heroRegistration} type="button" className="register-link" aria-haspopup="dialog" onClick={openRegistration}>Creá tu cuenta <ArrowUpRight size={18} aria-hidden="true" /></button>
             </div>
           </div>
         </section>
 
-        <CasinoCarousel registration={registration} />
+        <CasinoCarousel onRegister={openRegistration} />
         <section id="deportes" tabIndex={-1} className="wrap section sports-section" aria-labelledby="sports-title">
           <h2 id="sports-title">Apuestas deportivas</h2>
           <ul className="sports-grid">
             {sports.map(([sport, image]) => (
               <li className="sport-tile" key={sport}>
-                <a className="sport-link" href={registration} target="_blank" rel="noopener noreferrer" aria-label={sport + ": abrir registro de Betponcho en una pestaña nueva"}>
+                <button type="button" className="sport-link" aria-haspopup="dialog" onClick={openRegistration} aria-label={sport + ': registrate en Betponcho'}>
                   <img
                     src={import.meta.env.BASE_URL + 'miniaturas-deportes/' + image}
                     alt=""
@@ -199,7 +212,7 @@ function App() {
                     decoding="async"
                   />
                   <span className="sport-label"><SportIcon sport={sport} />{sport}</span>
-                </a>
+                </button>
               </li>
             ))}
           </ul>
@@ -229,7 +242,7 @@ function App() {
         </section>
 
         <section id="nosotros" tabIndex={-1} className="wrap section about" aria-labelledby="about-title">
-          <h2 id="about-title">Sobre Betponcho</h2>
+          <h2 id="about-title">Sobre Nosotros</h2>
           <div className="mt-6 grid gap-7 md:grid-cols-2">
             <div>
               <h3><Goal aria-hidden="true" /> Nuestra plataforma</h3>
@@ -246,18 +259,22 @@ function App() {
             </div>
           </div>
         </section>
-        <section id="metodos-de-pago" className="wrap section border-t border-[var(--line)]" aria-labelledby="payments-title">
-          <h2 id="payments-title">Nuestros métodos de pago</h2>
+        <section id="metodos-de-pago" tabIndex={-1} className="wrap section border-t border-[var(--line)]" aria-labelledby="payments-title">
+          <h2 id="payments-title">Medios de pago</h2>
           <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-neutral-200">
             Hacé tus depósitos en pesos mediante transferencia bancaria, Mercado Pago o QR, según disponibilidad. Consultá las opciones habilitadas en tu cuenta y verificá tus datos para solicitar retiros a tu cuenta bancaria registrada.
           </p>
         </section>
 
-        <FaqSection />
+        <FaqSection onRegister={openRegistration} />
       </main>
 
       <footer className="site-footer">
         <div className="wrap footer-content">
+          <div className="footer-about">
+            <h2>Sobre Betponcho</h2>
+            <p>Betponcho es un sitio legal y regulado por las entidades oficiales de las provincias de Salta y La Rioja. Nuestro sitio es de uso exclusivo para mayores de 18 años.</p>
+          </div>
           <div className="footer-regulators">
             <h2>Organismos reguladores</h2>
             <ul className="footer-marks">
@@ -276,19 +293,18 @@ function App() {
             </ul>
           </div>
           <div className="footer-responsible">
-            <span className="age" aria-hidden="true">18+</span>
-            <div>
-              <strong>Solo para mayores de 18 años</strong>
-              <p>El juego compulsivo es perjudicial para la salud.</p>
+            <h2>
               <a className="footer-responsible-mark" href={responsibleGaming} target="_blank" rel="noopener noreferrer" aria-label="Juego Responsable, abre en una pestaña nueva">
-                <img src={responsibleGraphic} alt="" width="622" height="306" loading="lazy" />
+                <img src={responsibleGraphic} alt="Juego Responsable" width="622" height="306" loading="lazy" />
               </a>
-            </div>
+            </h2>
+            <p>En nuestro sitio encontrarás herramientas para limitar y alertarte sobre los tiempos de juego y los montos de dinero.</p>
+            <p className="footer-health-warning"><strong>18+</strong> <span>El juego compulsivo es perjudicial para la salud.</span></p>
           </div>
         </div>
       </footer>
       <div className="registration-dock" data-visible={showRegistrationDock} inert={!showRegistrationDock}>
-        <ExternalLink className="action" href={registration}>Registrate</ExternalLink>
+        <button type="button" className="action" aria-haspopup="dialog" onClick={openRegistration}>Registrate <ArrowUpRight size={18} aria-hidden="true" /></button>
       </div>
       <a
         className="back-to-top"

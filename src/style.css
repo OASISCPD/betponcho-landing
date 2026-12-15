@@ -66,7 +66,6 @@ h2 { color: var(--readable-red); font-size: clamp(2rem, 4vw, 3.5rem); }
 .app-banner h2 { color: white; }
 .about p, .site-footer p { color: #dedede; }
 .about h3 { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; font-size: 1.2rem; font-weight: 750; }
-.age { display: grid; place-items: center; flex-shrink: 0; width: 3rem; height: 3rem; border: 2px solid #ff0000; border-radius: 50%; color: #ff0000; font-weight: 850; }
 .skip-link { position: absolute; top: .5rem; left: .5rem; transform: translateY(-150%); padding: .7rem; background: white; color: var(--black); }
 .skip-link:focus { transform: none; }
 
@@ -235,7 +234,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 
 
 .casino-section { overflow: hidden; }
-.casino-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1.5rem; }
+.casino-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1.5rem; cursor: pointer; }
 .casino-reel {
   position: relative;
   display: flex;
@@ -244,6 +243,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   scrollbar-width: none;
   overscroll-behavior-inline: contain;
 }
+.casino-reel::-webkit-scrollbar { display: none; }
 .casino-rows:focus-visible { outline-offset: -2px; }
 .casino-reel li {
   flex: none;
@@ -256,7 +256,6 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .casino-reel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 @media (prefers-reduced-motion: reduce) {
-  .casino-reel { scrollbar-width: thin; }
   .casino-strip[aria-hidden] { display: none; }
 }
 
@@ -266,14 +265,24 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 /* Editorial layout and institutional footer */
 .site-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: clamp(.75rem, 2vw, 2.5rem);
-  padding-block: 1rem;
+  gap: clamp(.75rem, 1.5vw, 1.75rem);
+  padding-block: .75rem;
 }
 .header-brand { flex-shrink: 0; }
-.header-nav { display: flex; gap: clamp(1rem, 2.4vw, 2.4rem); color: #e5dadd; font-size: .875rem; font-weight: 650; }
+.site-header .header-brand img { display: block; width: clamp(9rem, 16vw, 13rem); }
+.header-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem clamp(.65rem, 1.45vw, 1.6rem); color: #e5dadd; font-size: .875rem; font-weight: 650; }
+.header-nav a { white-space: nowrap; }
 .header-nav a:hover { color: white; text-decoration: underline; text-underline-offset: .35em; }
 .site-header .login-button { position: static; border-color: #6d5058; margin: 0; }
+.header-actions { display: flex; flex-shrink: 0; align-items: center; gap: .5rem; white-space: nowrap; }
+.header-actions > :is(.login-button, .header-registration) {
+  justify-content: center;
+  padding: .5rem .875rem;
+  font-size: .875rem;
+  line-height: 1.25;
+}
 .hero { border: 1px solid #5e343e; }
 .hero-content { padding-block: 1rem; }
 .hero-content > p { line-height: 1.55; }
@@ -286,8 +295,9 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .about p { max-width: 53ch; line-height: 1.65; }
 
 .site-footer { border-top: 1px solid #54343e; background: #151014; }
-.footer-content { display: grid; gap: 2rem; padding-block: clamp(1.75rem, 4vw, 3rem); }
+.footer-content { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); padding-block: clamp(1.75rem, 4vw, 3rem); }
 .footer-content h2 { color: #fff4f6; font-size: 1rem; letter-spacing: 0; line-height: 1.35; }
+.footer-about p, .footer-responsible p { max-inline-size: 65ch; margin-top: .5rem; color: #e0cdd2; line-height: 1.55; }
 .footer-marks { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .9rem; }
 .footer-marks li { display: grid; gap: .45rem; color: #e0cdd2; font-size: .82rem; }
 .footer-mark { display: grid; place-items: center; width: clamp(7.5rem, 36vw, 9rem); height: 3.5rem; padding: .55rem .75rem; border-radius: .5rem; }
@@ -295,16 +305,43 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .footer-mark-light { background: #fff; }
 .footer-mark-light:hover { background: #f2dce2; }
 .footer-mark-dark { background: #281d23; border: 1px solid #4e3741; }
-.footer-responsible { display: flex; align-items: flex-start; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid #4e3741; }
-.footer-responsible p { margin-top: .4rem; color: #e0cdd2; }
+.footer-responsible {
+  align-self: start;
+  padding-block-start: clamp(1.25rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--line);
+}
+.footer-responsible .footer-health-warning {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  margin-top: 1rem;
+  font-size: .875rem;
+}
+.footer-health-warning strong {
+  flex: none;
+  padding: .125rem .375rem;
+  border: 1px solid currentColor;
+  border-radius: .2rem;
+  color: var(--readable-red);
+}
 
 @media (min-width: 48rem) {
-  .footer-content { grid-template-columns: 1fr 1fr; }
-  .footer-responsible { padding: 0 0 0 1.75rem; border: 0; border-inline-start: 1px solid #4e3741; }
+  .footer-content { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); row-gap: 1.25rem; }
+  .footer-regulators { grid-column: 1; }
+  .footer-responsible {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
 }
 @media (max-width: 51.99rem) {
   .header-nav { display: none; }
-  .site-header { align-items: center; }
+  .site-header { gap: .625rem; }
+  .header-brand { flex-shrink: 1; min-width: 0; }
+  .site-header .header-brand img { width: clamp(6.5rem, 28vw, 10rem); max-width: 100%; }
+  .header-actions > :is(.login-button, .header-registration) { padding-inline: .625rem; }
+  .header-actions .login-button svg { display: none; }
 }
 
 
@@ -523,7 +560,6 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 
 .app-banner :focus-visible { outline-color: #8f091b; }
 .hero .register-link { border-color: #aaa09f; }
-.footer-responsible strong { color: #fff4f6; }
 
 .mobile-section-nav { display: none; }
 
@@ -534,15 +570,19 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
     position: sticky;
     top: 0;
     z-index: 5;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    overflow-x: auto;
     min-height: var(--mobile-nav-height);
+    scrollbar-width: thin;
     padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
     border-block: 1px solid #34302f;
     background: var(--black);
   }
   .mobile-section-nav a {
     display: grid;
+    flex: 0 0 auto;
+    padding-inline: .65rem;
+    white-space: nowrap;
     place-items: center;
     min-height: 2.75rem;
     color: #e7dede;
@@ -659,7 +699,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   color: #f2e4e4;
   font-size: .9rem;
 }
-.jurisdiction-register a {
+.jurisdiction-register button {
   color: var(--readable-red);
   font-weight: 800;
   text-decoration: underline;
@@ -733,7 +773,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: clamp(.625rem, 2vw, 1rem);
   min-height: 3.5rem;
   padding-block: .75rem;
   cursor: pointer;
@@ -741,18 +781,25 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   font-weight: 750;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { min-inline-size: 0; overflow-wrap: anywhere; }
 .faq-list summary:hover, .faq-list summary svg { color: var(--readable-red); }
 .faq-list summary svg { flex-shrink: 0; }
 .faq-list details[open] summary svg { transform: rotate(45deg); }
-.faq-list details p { max-width: 65ch; margin: 0 0 1.15rem; color: #e1d7d9; line-height: 1.6; }
+.faq-list details p { margin: 0 0 1.15rem; color: #e1d7d9; line-height: 1.6; overflow-wrap: anywhere; }
 
 .footer-responsible-mark {
   display: block;
-  width: min(10rem, 100%);
-  margin-top: .8rem;
+  width: 8.5rem;
+  max-width: 100%;
 }
 .footer-responsible-mark:hover { opacity: .85; }
 .footer-responsible-mark img { display: block; width: 100%; height: auto; }
+
+@media (width < 48rem) {
+  .footer-content { text-align: center; }
+  .footer-marks, .footer-responsible .footer-health-warning { justify-content: center; }
+  .footer-about p, .footer-responsible p, .footer-responsible-mark { margin-inline: auto; }
+}
 
 :root {
   --sticky-header-height: max(5.25rem, var(--header-height));

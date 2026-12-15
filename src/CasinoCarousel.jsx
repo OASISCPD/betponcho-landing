@@ -4,7 +4,7 @@ import games from './casino-games.json'
 const providers = ['Pragmatic Play', 'NetEnt']
 const rows = providers.map((provider) => games.filter((game) => game.provider === provider))
 
-export function CasinoCarousel({ registration }) {
+export function CasinoCarousel({ onRegister }) {
   const section = useRef(null)
   const touch = useRef(null)
   const dragged = useRef(false)
@@ -39,19 +39,25 @@ export function CasinoCarousel({ registration }) {
   return (
     <section ref={section} id="casino" tabIndex={-1} className="section casino-section" aria-labelledby="casino-title">
       <h2 id="casino-title" className="wrap">Casino online</h2>
-      <a
+      <div
         className="wrap casino-rows"
         data-moving={visible}
-        href={registration}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Registrate en Betponcho (abre en una pestaña nueva)"
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-label="Registrate en Betponcho"
         onPointerDown={startGesture}
         onPointerMove={trackGesture}
         onPointerUp={endGesture}
         onPointerCancel={endGesture}
         onClick={(event) => {
-          if (event.detail && dragged.current) event.preventDefault()
+          if (!event.detail || !dragged.current) onRegister(event)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') event.preventDefault()
+        }}
+        onKeyUp={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') onRegister(event)
         }}
       >
         {rows.map((row, index) => (
@@ -69,7 +75,7 @@ export function CasinoCarousel({ registration }) {
             </div>
           </div>
         ))}
-      </a>
+      </div>
     </section>
   )
 }
