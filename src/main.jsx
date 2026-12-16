@@ -298,8 +298,8 @@ function App() {
                 <span>Salta</span>
               </li>
               <li>
-                <a className="footer-mark footer-mark-dark" href={ajalar} target="_blank" rel="noopener noreferrer" aria-label="AJALAR, La Rioja">
-                  <img src={import.meta.env.BASE_URL + 'AJALAR.webp'} alt="AJALAR" width="515" height="160" loading="lazy" />
+                <a className="footer-mark footer-mark-light" href={ajalar} target="_blank" rel="noopener noreferrer" aria-label="AJALAR, La Rioja">
+                  <img src={import.meta.env.BASE_URL + 'ajalar2.png'} alt="AJALAR" width="332" height="124" loading="lazy" />
                 </a>
                 <span>La Rioja</span>
               </li>

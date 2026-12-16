@@ -316,7 +316,6 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .footer-mark img { display: block; width: 100%; max-height: 100%; height: auto; object-fit: contain; }
 .footer-mark-light { background: #fff; }
 .footer-mark-light:hover { background: #f2dce2; }
-.footer-mark-dark { background: #281d23; border: 1px solid #4e3741; }
 .footer-responsible {
   align-self: start;
   padding-block-start: clamp(1.25rem, 3vw, 2rem);
@@ -543,7 +542,6 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .about > div { margin-top: 0; }
 .about > div > div { border-top-color: var(--line); }
 .site-footer { background: #151515; border-top-color: var(--line); }
-.footer-mark-dark { background: #252525; border-color: #454545; }
 
 @keyframes title-arrival {
   from { transform: translateY(.35em); opacity: 0; }
