@@ -6,6 +6,7 @@ import { CasinoCarousel } from './CasinoCarousel'
 import { JurisdictionDialog } from './JurisdictionDialog'
 import logo from './betponcho.png'
 import stadium from './estadio.jpg'
+import heroVideo from './hero-betponcho.mp4'
 import appleLogo from './apple.svg'
 import appArtwork from './app-betponcho.jpg'
 import responsibleGraphic from './juego-responsable-banner.png'
@@ -111,6 +112,31 @@ function FaqSection({ onRegister }) {
   )
 }
 
+function HeroBackground() {
+  const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(preference.matches)
+    preference.addEventListener('change', update)
+    return () => preference.removeEventListener('change', update)
+  }, [])
+
+  return (
+    <video
+      key={String(reducedMotion)}
+      className="hero-video"
+      src={reducedMotion ? undefined : heroVideo}
+      poster={stadium}
+      autoPlay={!reducedMotion}
+      muted
+      loop
+      playsInline
+      aria-hidden="true"
+    />
+  )
+}
+
 function App() {
   const selector = useRef(null)
   const trigger = useRef(null)
@@ -185,10 +211,10 @@ function App() {
       <JurisdictionDialog dialogRef={selector} intent={intent} registration={registration} onRegister={() => setIntent('register')} onClose={() => trigger.current?.focus()} />
       <main id="contenido">
         <section ref={hero} className="hero" aria-labelledby="hero-title" data-enter>
-          <img className="hero-photo" src={stadium} alt="" width="1672" height="941" fetchPriority="high" />
+          <HeroBackground />
           <div className="wrap hero-content">
             <h1 id="hero-title"><span>Jugá</span>{' '}<em>de local</em></h1>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="hero-actions mt-7 flex flex-wrap items-center gap-4">
               <button type="button" className="action" aria-haspopup="dialog" onClick={chooseJurisdiction}>Empezá a jugar <ArrowUpRight size={18} aria-hidden="true" /></button>
               <button ref={heroRegistration} type="button" className="register-link" aria-haspopup="dialog" onClick={openRegistration}>Creá tu cuenta <ArrowUpRight size={18} aria-hidden="true" /></button>
             </div>
