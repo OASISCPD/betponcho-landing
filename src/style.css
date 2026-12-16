@@ -111,7 +111,7 @@ button { cursor: pointer; }
 .hero::after {
   background: linear-gradient(90deg, #0e080bf7 3%, #14090de0 37%, #3d080c40 100%), linear-gradient(0deg, #090909a0, transparent 46%);
 }
-.hero h1 { line-height: .89; letter-spacing: -.04em; }
+.hero h1 { letter-spacing: -.04em; }
 
 .hero-content { position: relative; }
 .hero-content > p { color: #f1dde0; }
@@ -176,7 +176,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .jurisdiction-header h2 {
   color: white;
   font-size: clamp(2.6rem, 8vw, 4.55rem);
-  line-height: .92;
+  line-height: 1.08;
   letter-spacing: -.01em;
 }
 .jurisdiction-header p { color: #fff0ed; margin-top: .8rem; line-height: 1.4; }
@@ -411,7 +411,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   letter-spacing: -.015em;
 }
 .hero h1 {
-  line-height: .98;
+  line-height: 1.06;
   font-size: clamp(3.9rem, 11vw, 10rem);
 }
 .hero h1 > * { display: block; }
@@ -419,7 +419,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .hero-content > p { margin-top: 1.7rem; color: #fff4ef; }
 .section > h2, .casino-section h2, .app-banner h2 {
   font-size: clamp(2.85rem, 6vw, 5.8rem);
-  line-height: .95;
+  line-height: 1.06;
 }
 .section { padding-block: clamp(3.5rem, 8vw, 7.25rem); }
 
@@ -802,6 +802,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary span { min-inline-size: 0; overflow-wrap: anywhere; }
+.faq-list summary { line-height: 1.4; }
 .faq-list summary:hover, .faq-list summary svg { color: var(--readable-red); }
 .faq-list summary svg { flex-shrink: 0; }
 .faq-list details[open] summary svg { transform: rotate(45deg); }
