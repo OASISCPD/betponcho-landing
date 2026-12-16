@@ -12,7 +12,6 @@ import responsibleGraphic from './juego-responsable-banner.png'
 import './style.css'
 
 const registration = 'https://registro.betponcho.bet.ar/'
-const regulator = 'https://www.enrejasalta.com.ar/aplicacion/vista/noticiagrande.php?ID=111'
 const help = 'https://www.enrejasalta.com.ar/'
 const responsibleGaming = 'https://juegoresponsable.com.ar/'
 const ajalar = 'https://ajalar.com.ar/sitio/'
@@ -246,16 +245,11 @@ function App() {
           <div className="mt-6 grid gap-7 md:grid-cols-2">
             <div>
               <h3><Goal aria-hidden="true" /> Nuestra plataforma</h3>
-              <p>Betponcho ofrece apuestas deportivas y casino online. Consultá la disponibilidad y las condiciones en la plataforma de tu jurisdicción.</p>
-              <ExternalLink className="text-link mt-4" href={regulator}>Habilitación en Salta</ExternalLink>
+              <p>Betponcho es un sitio legal y regulado por las entidades oficiales de las provincias de Salta y La Rioja. Nuestro sitio es de uso exclusivo para mayores de 18 años.</p>
             </div>
             <div id="juego-responsable" tabIndex={-1}>
               <h3><Gamepad2 aria-hidden="true" /> Juego responsable</h3>
-              <p>Si decidís apostar, fijá límites de tiempo y dinero. Si sentís que te cuesta parar, buscá orientación.</p>
-              <div className="responsible-links">
-                <ExternalLink className="text-link" href={help}>Recursos de ENREJA en Salta</ExternalLink>
-                <ExternalLink className="text-link" href={responsibleGaming}>Visitar Juego Responsable</ExternalLink>
-              </div>
+              <p>En nuestro sitio encontrarás herramientas para limitar y alertarte sobre los tiempos de juego y los montos de dinero.</p>
             </div>
           </div>
         </section>
@@ -271,10 +265,6 @@ function App() {
 
       <footer className="site-footer">
         <div className="wrap footer-content">
-          <div className="footer-about">
-            <h2>Sobre Betponcho</h2>
-            <p>Betponcho es un sitio legal y regulado por las entidades oficiales de las provincias de Salta y La Rioja. Nuestro sitio es de uso exclusivo para mayores de 18 años.</p>
-          </div>
           <div className="footer-regulators">
             <h2>Organismos reguladores</h2>
             <ul className="footer-marks">
@@ -298,8 +288,12 @@ function App() {
                 <img src={responsibleGraphic} alt="Juego Responsable" width="622" height="306" loading="lazy" />
               </a>
             </h2>
-            <p>En nuestro sitio encontrarás herramientas para limitar y alertarte sobre los tiempos de juego y los montos de dinero.</p>
+            <p><strong>Solo para mayores de 18 años</strong></p>
             <p className="footer-health-warning"><strong>18+</strong> <span>El juego compulsivo es perjudicial para la salud.</span></p>
+          </div>
+          <div className="footer-legal">
+            <p>BetPoncho.bet.ar es administrado en la Provincia de Salta por New Gaming S.R.L con domicilio legal en 24 de Septiembre n° 304, San Miguel de Tucuman, Tucuman, autorizada para la explotación y comercialización de apuestas bajo la modalidad online en la Provincia de Salta por el Ente Regulador del Juego de Azar de la Provincia de Salta ("ENREJA") de acuerdo al Decreto n° 252/22 y la Resolución 203/25 y demás normas complementarias.</p>
+            <p>En la provincia de La Rioja BetPoncho es administrado por Gammalink S.A. con domicilio legal en Avenida Jujuy n° 2075, Ciudad Autónoma de Buenos Aires, autorizada para la explotación y comercialización de apuestas bajo la modalidad online en la Provincia de La Rioja por el Ente Regulador de Administración provincial de juegos de Azar de dicha provincia (“AJALAR”), de acuerdo a la Resolución AJALAR N°0203.</p>
           </div>
         </div>
       </footer>

@@ -297,7 +297,21 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .site-footer { border-top: 1px solid #54343e; background: #151014; }
 .footer-content { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); padding-block: clamp(1.75rem, 4vw, 3rem); }
 .footer-content h2 { color: #fff4f6; font-size: 1rem; letter-spacing: 0; line-height: 1.35; }
-.footer-about p, .footer-responsible p { max-inline-size: 65ch; margin-top: .5rem; color: #e0cdd2; line-height: 1.55; }
+.footer-legal {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: grid;
+  gap: .75rem;
+  max-inline-size: 70rem;
+  color: #e0cdd2;
+  font-size: .875rem;
+  line-height: 1.55;
+  text-align: center;
+}
+@media (min-width: 48rem) {
+  .footer-legal { font-size: .75rem; }
+}
+.footer-responsible p { max-inline-size: 65ch; margin-top: .5rem; color: #e0cdd2; line-height: 1.55; }
 .footer-marks { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .9rem; }
 .footer-marks li { display: grid; gap: .45rem; color: #e0cdd2; font-size: .82rem; }
 .footer-mark { display: grid; place-items: center; width: clamp(7.5rem, 36vw, 9rem); height: 3.5rem; padding: .55rem .75rem; border-radius: .5rem; }
@@ -326,11 +340,11 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 
 @media (min-width: 48rem) {
-  .footer-content { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); row-gap: 1.25rem; }
+  .footer-content { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .footer-regulators { grid-column: 1; }
   .footer-responsible {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     padding-block-start: 0;
     border-block-start: 0;
   }
@@ -765,7 +779,6 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   .app-tutorial:active .app-tutorial-play { transform: scale(.94); }
 }
 
-.responsible-links { display: grid; justify-items: start; gap: .75rem; margin-top: 1rem; }
 .faq-section { border-top: 1px solid var(--line); }
 .faq-list { margin-top: clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
 .faq-list details { border-top: 1px solid var(--line); }
@@ -797,8 +810,9 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 
 @media (width < 48rem) {
   .footer-content { text-align: center; }
+  .footer-legal { gap: .5rem; font-size: .75rem; line-height: 1.4; }
   .footer-marks, .footer-responsible .footer-health-warning { justify-content: center; }
-  .footer-about p, .footer-responsible p, .footer-responsible-mark { margin-inline: auto; }
+  .footer-responsible p, .footer-responsible-mark { margin-inline: auto; }
 }
 
 :root {
