@@ -41,6 +41,13 @@ const navigationSections = [
   ['preguntas', 'Preguntas frecuentes'],
 ]
 
+const paymentMethods = [
+  ['Transferencia bancaria', 'transferencia.png'],
+  ['Mercado Pago', 'mercado-pago.png'],
+  ['TotalCoin', 'totalcoin.png'],
+  ['PayRetailers', 'payretailers.webp'],
+]
+
 function scrollToSection(event) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -276,11 +283,18 @@ function App() {
             </div>
           </div>
         </section>
-        <section id="metodos-de-pago" tabIndex={-1} className="wrap section border-t border-[var(--line)]" aria-labelledby="payments-title">
+        <section id="metodos-de-pago" tabIndex={-1} className="wrap section payment-section border-t border-[var(--line)]" aria-labelledby="payments-title">
           <h2 id="payments-title">Medios de pago</h2>
           <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-neutral-200">
             Hacé tus depósitos en pesos mediante transferencia bancaria, Mercado Pago o QR, según disponibilidad. Consultá las opciones habilitadas en tu cuenta y verificá tus datos para solicitar retiros a tu cuenta bancaria registrada.
           </p>
+          <ul className="payment-methods" aria-label="Opciones de pago">
+            {paymentMethods.map(([name, file]) => (
+              <li key={file}>
+                <img src={import.meta.env.BASE_URL + 'medios-de-pago/' + file} alt={name} loading="lazy" />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <FaqSection onRegister={openRegistration} />
