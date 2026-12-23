@@ -18,6 +18,7 @@
 
 :root {
   --red: #ff0000;
+  --brand-red: #ff0000;
   --readable-red: #ff4747;
   --dark-red: #590000;
   --black: #090909;
@@ -366,7 +367,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 :root {
   --display: "GT Proelium", "Barlow Condensed", "Arial Narrow", sans-serif;
   --black: #0b0b0b;
-  --panel: #161616;
+  --panel: #151515;
   --paper: #f2eee7;
   --line: #333131;
   --red: #ff252b;
@@ -380,6 +381,8 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .site-header .login-button { border-color: #555; }
 .action, .register-link, .login-button { border-radius: .2rem; }
 .action { font-weight: 850; }
+.action:is(.header-registration, .hero-actions > .action) { background: var(--brand-red); }
+.action:is(.header-registration, .hero-actions > .action):hover { box-shadow: inset 0 0 0 1px #ffffff80; }
 
 .hero {
   min-height: calc(100svh - var(--header-height));
@@ -414,15 +417,47 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   font-size: clamp(3.9rem, 11vw, 10rem);
 }
 .hero h1 > * { display: block; }
-.hero h1 em { color: var(--readable-red); }
+.hero h1 em { color: var(--brand-red); }
 .hero-content > p { margin-top: 1.7rem; color: #fff4ef; }
 .section > h2, .casino-section h2, .app-banner h2 {
   font-size: clamp(2.85rem, 6vw, 5.8rem);
-  line-height: 1.06;
+  line-height: 1.14;
 }
 .section { padding-block: clamp(3.5rem, 8vw, 7.25rem); }
+.section-title {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding-inline-end: 1.22em;
+}
+.section-title-plate {
+  padding-inline: .24em .25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(103deg,
+      transparent .14em,
+      var(--plate-surface, var(--panel)) .14em);
+}
+.section-title-accent {
+  position: absolute;
+  width: 1.25em;
+  height: 1.04em;
+  transform: translate(-.03em, -50%);
+  background: url("./title-accent.svg") center / contain no-repeat;
+  pointer-events: none;
+  visibility: hidden;
+}
+.app-banner .section-title-plate { --plate-surface: #e4ded7; }
+@media (max-width: 47.99rem) {
+  .section > h2, .casino-section h2, .app-banner h2 {
+    font-size: clamp(1.75rem, 8vw, 3.5rem);
+  }
+  .section > h2, .casino-section h2, .app-banner h2 {
+    text-wrap: balance;
+  }
+}
 
-#casino { margin: 0; border-top: 0; background: #141414; }
+#casino { margin: 0; border-top: 0; background: var(--panel); }
 .casino-rows { margin-top: clamp(1.35rem, 3vw, 2.4rem); }
 .casino-reel li { border-radius: .2rem; }
 
@@ -541,7 +576,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .about { display: grid; align-items: start; gap: 1.5rem 3rem; }
 .about > div { margin-top: 0; }
 .about > div > div { border-top-color: var(--line); }
-.site-footer { background: #151515; border-top-color: var(--line); }
+.site-footer { background: var(--panel); border-top-color: var(--line); }
 
 @keyframes title-arrival {
   from { transform: translateY(.35em); opacity: 0; }
@@ -581,7 +616,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
     display: flex;
     overflow-x: auto;
     min-height: var(--mobile-nav-height);
-    scrollbar-width: thin;
+    scrollbar-width: none;
     padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
     border-block: 1px solid #34302f;
     background: var(--black);
@@ -597,6 +632,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
     font-size: .875rem;
     font-weight: 700;
   }
+  .mobile-section-nav::-webkit-scrollbar { display: none; }
   .mobile-section-nav a:active { color: var(--readable-red); }
   .mobile-section-nav a:focus-visible { outline-offset: -3px; }
   .skip-link { z-index: 6; }
@@ -848,6 +884,27 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 .faq-list details[open] summary svg { transform: rotate(45deg); }
 .faq-list details p { margin: 0 0 1.15rem; color: #e1d7d9; line-height: 1.6; overflow-wrap: anywhere; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list summary svg { transition: transform 220ms ease; }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq-list details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 260ms ease,
+        opacity 200ms ease,
+        content-visibility 260ms allow-discrete;
+    }
+    .faq-list details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
 .footer-responsible-mark {
   display: block;
   width: 8.5rem;
@@ -896,7 +953,7 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
 }
 .registration-dock::before {
   width: min(78%, 25rem);
-  background: #101010;
+  background: var(--panel);
   border-inline-end: .55rem solid #f00;
 }
 .registration-dock::after {
@@ -936,8 +993,8 @@ html:has(.jurisdiction-dialog[open]) { overflow: hidden; }
   inset: 0;
   transform: skewX(-12deg);
 }
-.registration-dock .action::before { background: #f00; }
-.registration-dock .action:hover::before { background: var(--readable-red); }
+.registration-dock .action::before { background: var(--brand-red); }
+.registration-dock .action:hover::before { box-shadow: inset 0 0 0 1px #ffffff80; }
 .back-to-top::before {
   border: 1px solid #f00;
   background: #101010;

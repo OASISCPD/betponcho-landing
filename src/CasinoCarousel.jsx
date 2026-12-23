@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { SectionTitle } from './SectionTitle'
 import games from './casino-games.json'
 
 const providers = ['Pragmatic Play', 'NetEnt']
@@ -38,7 +39,7 @@ export function CasinoCarousel({ onRegister }) {
 
   return (
     <section ref={section} id="casino" tabIndex={-1} className="section casino-section" aria-labelledby="casino-title">
-      <h2 id="casino-title" className="wrap">Casino online</h2>
+      <h2 id="casino-title" className="wrap"><SectionTitle>Casino online</SectionTitle></h2>
       <div
         className="wrap casino-rows"
         data-moving={visible}

@@ -34,6 +34,11 @@ export function JurisdictionDialog({
       return intent === "login" ? jurisdiction.login : jurisdiction.platform;
 
     const url = new URL(registration);
+    for (const [name, value] of new URLSearchParams(window.location.search)) {
+      if (/^utm_[a-z0-9_]+$/.test(name) && value && !url.searchParams.has(name)) {
+        url.searchParams.set(name, value);
+      }
+    }
     url.searchParams.set("province", jurisdiction.slug);
     return url.href;
   }

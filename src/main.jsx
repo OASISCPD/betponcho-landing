@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { SectionTitle } from './SectionTitle'
 import { createRoot } from 'react-dom/client'
 import { ArrowUp, ArrowUpRight, Gamepad2, Goal, LogIn, Play, Plus } from 'lucide-react'
 import { SportIcon } from './SportIcon'
@@ -103,11 +104,11 @@ function FaqSection({ onRegister }) {
 
   return (
     <section id="preguntas" tabIndex={-1} className="wrap section faq-section" aria-labelledby="faq-title">
-      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <h2 id="faq-title"><SectionTitle>Preguntas frecuentes</SectionTitle></h2>
       <div className="faq-list">
         {questions.map(([question, answer]) => (
           <details key={question}>
-              <summary><span>{question}</span><Plus size={22} aria-hidden="true" /></summary>
+            <summary><span>{question}</span><Plus size={22} aria-hidden="true" /></summary>
             <p>{answer}</p>
           </details>
         ))}
@@ -227,7 +228,7 @@ function App() {
 
         <CasinoCarousel onRegister={openRegistration} />
         <section id="deportes" tabIndex={-1} className="wrap section sports-section" aria-labelledby="sports-title">
-          <h2 id="sports-title">Apuestas deportivas</h2>
+          <h2 id="sports-title"><SectionTitle>Apuestas deportivas</SectionTitle></h2>
           <ul className="sports-grid">
             {sports.map(([sport, image]) => (
               <li className="sport-tile" key={sport}>
@@ -249,7 +250,7 @@ function App() {
 
         <section id="app" tabIndex={-1} className="wrap app-banner" aria-labelledby="app-title">
           <div>
-            <h2 id="app-title">App de Betponcho</h2>
+            <h2 id="app-title"><SectionTitle>App de Betponcho</SectionTitle></h2>
             <p className="mt-3 text-lg text-neutral-200">Descargá la app para Android y seguí el tutorial de instalación.</p>
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <ExternalLink className="action" href={androidApp}>Descargar APK para Android</ExternalLink>
@@ -271,7 +272,7 @@ function App() {
         </section>
 
         <section id="nosotros" tabIndex={-1} className="wrap section about" aria-labelledby="about-title">
-          <h2 id="about-title">Sobre Nosotros</h2>
+          <h2 id="about-title"><SectionTitle>Sobre Nosotros</SectionTitle></h2>
           <div className="mt-6 grid gap-7 md:grid-cols-2">
             <div>
               <h3><Goal aria-hidden="true" /> Nuestra plataforma</h3>
@@ -284,7 +285,7 @@ function App() {
           </div>
         </section>
         <section id="metodos-de-pago" tabIndex={-1} className="wrap section payment-section border-t border-[var(--line)]" aria-labelledby="payments-title">
-          <h2 id="payments-title">Medios de pago</h2>
+          <h2 id="payments-title"><SectionTitle>Medios de pago</SectionTitle></h2>
           <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-neutral-200">
             Hacé tus depósitos en pesos mediante transferencia bancaria, Mercado Pago o QR, según disponibilidad. Consultá las opciones habilitadas en tu cuenta y verificá tus datos para solicitar retiros a tu cuenta bancaria registrada.
           </p>
